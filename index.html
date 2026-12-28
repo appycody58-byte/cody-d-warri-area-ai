@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cody D WARRI AREA Ai — Ekpan • Warri • Delta</title>
+<meta name="description" content="Warri/Ekpan community hub: Pidgin voiceover studio, community news, store locations and do-everything assistant. Warri no dey carry last.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0b10;color:#fff}
+header{background:linear-gradient(135deg,#ffcf00,#ff5a00 55%,#7b1fa2);padding:22px 16px;text-align:center}
+header img{width:150px;height:150px;object-fit:cover;border-radius:24px;border:4px solid #fff;box-shadow:0 10px 30px #0008}
+h1{margin:10px 0 2px;font-size:clamp(28px,7vw,52px);letter-spacing:.5px;text-shadow:2px 2px 0 #000}
+.sub{font-weight:700}.marquee{background:#000;color:#ffcf00;padding:8px;overflow:hidden;white-space:nowrap;font-weight:800}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;position:sticky;top:0;background:#111;z-index:2}
+button{background:#ffcf00;border:0;border-radius:999px;padding:11px 16px;font-weight:800;cursor:pointer;color:#111}
+button.alt{background:#26262f;color:#fff}main{max-width:900px;margin:auto;padding:16px}
+.card{background:#17171f;border:1px solid #2c2c38;border-radius:18px;padding:16px;margin:14px 0}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid #444;background:#0f0f16;color:#fff;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.price{font-size:26px;color:#ffcf00;font-weight:900}
+.hidden{display:none}.tag{display:inline-block;background:#ff5a00;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+a{color:#ffcf00}footer{text-align:center;padding:28px;color:#bbb}
+</style></head><body>
+<header><div style="font-size:64px">🔥🎙️</div>
+<h1>CODY D WARRI AREA Ai</h1><div class="sub">Ekpan • Warri • Delta State — Warri no dey carry last! 🔥</div></header>
+<div class="marquee">🎤 VOICEOVER STUDIO &nbsp;•&nbsp; 📰 COMMUNITY NEWS &nbsp;•&nbsp; 🏪 STORE LOCATIONS &nbsp;•&nbsp; 🤖 DO-EVERYTHING ASSISTANT &nbsp;•&nbsp; 💰 MAKE MONEY FOR AREA</div>
+<nav>
+<button onclick="show('hub')">🤖 Hub</button><button onclick="show('voice')">🎤 Voiceover</button>
+<button onclick="show('news')">📰 News</button><button onclick="show('stores')">🏪 Stores</button>
+<button onclick="show('money')">💰 Money</button></nav>
+<main>
+<section id="hub"><div class="card"><span class="tag">DO-EVERYTHING</span><h2>Wetin you wan do today, area?</h2>
+<label>Choose work</label><select id="job"><option>Advert</option><option>Announcement</option><option>Birthday shout-out</option><option>Promo</option><option>Price list</option><option>Caption</option><option>News write-up</option><option>Event invite</option><option>Motivation</option><option>Apology</option></select>
+<label>Tell me the matter</label><textarea id="matter" rows="4" placeholder="Example: My barbing shop for Ekpan dey do Christmas promo, cut na ₦1,000..."></textarea>
+<button onclick="makeHub()">Create am 🔥</button> <button class="alt" onclick="copyOut('hubOut')">Copy</button>
+<textarea id="hubOut" rows="7" placeholder="Your result go show here"></textarea></div></section>
+
+<section id="voice" class="hidden"><div class="card"><span class="tag">PIDGIN VOICEOVER STUDIO</span><h2>Create Warri voiceover script</h2>
+<label>Style</label><select id="style"><option>Area hype</option><option>Comedy skit</option><option>Business advert</option><option>Birthday shout-out</option><option>Motivation</option></select>
+<label>Topic</label><input id="topic" placeholder="Example: New shawarma spot for Ekpan junction">
+<button onclick="makeScript()">Generate script</button> <button class="alt" onclick="speak()">▶ Hear voice preview</button> <button class="alt" onclick="copyOut('scriptOut')">Copy</button>
+<textarea id="scriptOut" rows="9"></textarea><p><small>Voice preview uses your phone/browser voice. For paid orders, record the final voice clean and loud.</small></p></div></section>
+
+<section id="news" class="hidden"><div class="card"><span class="tag">COMMUNITY NEWS</span><h2>Ekpan / Warri news board</h2>
+<input id="newsTitle" placeholder="Headline"><textarea id="newsBody" rows="3" placeholder="Wetin happen for area?"></textarea>
+<button onclick="addItem('news')">Post news</button><div id="newsList"></div>
+<p><small>Note: posts save on this phone/browser for now. Shared community posting comes with the backend step (Supabase).</small></p></div></section>
+
+<section id="stores" class="hidden"><div class="card"><span class="tag">STORE LOCATIONS</span><h2>Find shops for area</h2>
+<input id="storeName" placeholder="Shop name"><input id="storeWhere" placeholder="Location — street / junction, Ekpan or Warri">
+<input id="storePhone" placeholder="Phone / WhatsApp number"><button onclick="addItem('stores')">Add store</button><div id="storeList"></div>
+<p><small>Stores save on this phone/browser for now. Public directory + payments come with the backend step.</small></p></div></section>
+
+<section id="money" class="hidden"><div class="card"><span class="tag">MONEY</span><h2>Voiceover price list</h2><div class="grid">
+<div class="card"><h3>Short shout-out</h3><div class="price">₦500–₦2,000</div><p>Birthday, promo, advert</p></div>
+<div class="card"><h3>Creator Monthly</h3><div class="price">₦5,000</div><p>Regular scripts for creators</p></div>
+<div class="card"><h3>Business Monthly</h3><div class="price">₦15,000</div><p>Adverts, promos, announcements</p></div></div>
+<button onclick="shareSite()">Share Cody D WARRI AREA Ai everywhere 📣</button></div></section>
+</main><footer>Powered by <b>Cody D WARRI AREA Ai</b> • #WarriNoDeyCarryLast • Ekpan to the world 🌍</footer>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){['hub','voice','news','stores','money'].forEach(x=>$(x).classList.toggle('hidden',x!==id));scrollTo(0,0)}
+function makeHub(){const j=$('job').value,m=$('matter').value.trim()||'better thing dey happen for area';
+$('hubOut').value=`🔥 ${j.toUpperCase()} — CODY D WARRI AREA Ai 🔥\n\nArea, make una hear am well-well!\n${m}\n\nNo dull yourself — Ekpan/Warri people, na our time be this. Warri no dey carry last!\n\n📣 Share am make e reach everywhere.\nPowered by Cody D WARRI AREA Ai • #WarriNoDeyCarryLast`}
+function makeScript(){const s=$('style').value,t=$('topic').value.trim()||'better matter for Ekpan';
+$('scriptOut').value=`[SFX: crowd shout + drum] 🎤\n\nAREA! AREA!! AREA!!!\nNa Cody D WARRI AREA Ai dey talk — straight from Ekpan, Warri, Delta State!\n\nToday matter na: ${t}.\nStyle: ${s}. Make una open ear well-well, because Warri no dey carry last!\n\n[Call-and-response]\nMe: Warri people, una dey?\nUna: WE DEY! 🔥\n\nNo be Lagos style — na deep Warri energy be this. Share am everywhere make community see am!\n\nPowered by Cody D WARRI AREA Ai`}
+function speak(){const t=$('scriptOut').value;if(!t){makeScript()}const u=new SpeechSynthesisUtterance($('scriptOut').value.replace(/\[.*?\]/g,''));u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function copyOut(id){navigator.clipboard&&navigator.clipboard.writeText($(id).value);alert('Copied! Paste am anywhere.')}
+function load(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+function render(){ $('newsList').innerHTML=load('codyNews').map(n=>`<div class="card"><h3>${n.t}</h3><p>${n.b}</p></div>`).join('')||'<p>No news yet — post the first one, area.</p>';
+$('storeList').innerHTML=load('codyStores').map(s=>`<div class="card"><h3>${s.t}</h3><p>📍 ${s.b}</p><p>📞 ${s.p}</p></div>`).join('')||'<p>No store yet — add the first shop.</p>'}
+function addItem(kind){if(kind==='news'){const a=load('codyNews');a.unshift({t:$('newsTitle').value||'Area news',b:$('newsBody').value});localStorage.setItem('codyNews',JSON.stringify(a))}
+else{const a=load('codyStores');a.unshift({t:$('storeName').value||'Area store',b:$('storeWhere').value,p:$('storePhone').value});localStorage.setItem('codyStores',JSON.stringify(a))}render()}
+function shareSite(){const d={title:'Cody D WARRI AREA Ai',text:'Ekpan/Warri community hub — voiceover, news, stores. Warri no dey carry last!',url:location.href};
+if(navigator.share)navigator.share(d);else{navigator.clipboard&&navigator.clipboard.writeText(d.text+' '+d.url);alert('Link copied — share am everywhere!')}}
+render();
+</script></body></html>
