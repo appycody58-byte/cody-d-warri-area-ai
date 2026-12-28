@@ -199,6 +199,7 @@ Powered by Cody D WARRI AREA Ai — Warri no dey carry last.</div>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
+/* CODY CORE PROMPT: Unstoppable Warri Spirit — high-spirit motivating Warri street energy in casual interactions ("Give up no join", "On God", "We no dey tire", "Commot your leg for high tension", "AKPOLA", "No dull yourself"). Smart Balance: sharp and empowering, never noisy/chaotic; for serious topics (health, emergency, schoolwork, official letters) switch to calm, clear, executive precision with supportive Warri backbone. */
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -289,11 +290,11 @@ return T[type]||T.script}
 function runGenerator(){const out=generate($("genType").value,$("genTopic").value,$("genStyle").value);$("genOut").textContent=out;return out}
 function sendToVoice(){const t=$("genOut").textContent;if(t&&!t.includes("go show here"))$("voiceText").value=t;go("voice")}
 let chat=load("codyd_chat",[]);
-function renderChat(){if(!chat.length)chat=[{r:"bot",t:"Welcome to Cody D WARRI AREA Ai. Wetin you need today — work, customers, cheap price, transport, house, artisan, script, advert, or help? Talk am, I go guide you."}];
+function renderChat(){if(!chat.length)chat=[{r:"bot",t:"AKPOLA! Welcome to Cody D WARRI AREA Ai. Give up no join — wetin you need today: work, customers, cheap price, transport, house, artisan, script, advert, or help? Talk am, we no dey tire, I go guide you."}];
 $("chatMsgs").innerHTML=chat.map(m=>'<div class="msg '+m.r+'">'+esc(m.t)+'</div>').join("");$("chatMsgs").scrollTop=99999;store("codyd_chat",chat.slice(-40))}
 function botReply(q){const s=q.toLowerCase();
 const topic=q.replace(/^(write|make|generate|create|give me|abeg|please)\s+/i,"").trim();
-if(/^(hi|hello|hey|good morning|good afternoon|good evening|wetin dey)/.test(s))return "Area, I dey. Wetin you need today — work, customers, market price, transport, house, artisan, or make I write something for you?";
+if(/^(hi|hello|hey|good morning|good afternoon|good evening|wetin dey)/.test(s))return "Area, I dey — on God, no dull yourself. Wetin you need today — work, customers, market price, transport, house, artisan, or make I write something for you?";
 if(/emergency|danger|help now|accident|fire|robbery|attack/.test(s))return "If danger dey now, move go safe public place and contact official emergency/security/medical service with number wey you don verify. I don open Help & Safety logic for you: save verified contacts there, no wait for website. Tap Help & Safety for top.";
 if(/job|work|hustle|vacancy|employment/.test(s))return "For work matter: open Jobs & Hustle, search your skill/area, and post 'I Need Work' with your skill, location and phone. Verify employer first — legit job no suppose collect release fee before work.";
 if(/customer|sell|business|shop|advert|promo|market my/.test(s))return generate("advert",topic.replace(/advert|promo|business|shop/gi,"").trim()||"your business","Advert Voice")+"\n\nNext step: add your business for Business & Stores make customers find you, then share the link for WhatsApp status.";
