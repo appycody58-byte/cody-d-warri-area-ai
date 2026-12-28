@@ -1,3 +1,11 @@
+# Cody D WARRI AREA Ai
+
+Chat-first community super-app for Warri, Effurun, Ekpan and Delta State. Homepage na conversation with Cody: Warri-spirit welcome, suggested prompts, typing indicator, sticky message box, history saved on device, clear chat.
+
+Boards/tools for top tabs: News, Stores, Jobs, Market, Transport, Housing, Artisans, Events, Lost & Found, Generator, Help, Learn, Health, Voice Studio, Money.
+
+No fake prices/news/jobs/emergency numbers. Posts and chat save per device until shared backend, login and payments connect.
+
 # Cody D WARRI AREA Ai — Community Super-App
 
 Ekpan · Warri · Delta State. A serious, mobile-first community super-app built
