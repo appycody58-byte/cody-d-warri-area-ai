@@ -1,41 +1,66 @@
-# Cody D WARRI AREA Ai — GitHub website package
+# Cody D WARRI AREA Ai — Community Super-App
 
-Ekpan • Warri • Delta State community hub: Pidgin voiceover studio, community news,
-store locations, do-everything assistant, and Money pricing.
-**Warri no dey carry last!**
+Ekpan · Warri · Delta State. A serious, mobile-first community super-app built
+around what people actually need every day. Deep Warri/Ekpan style — no be Lagos.
+**Warri no dey carry last.**
 
-## Put it live free on GitHub Pages (phone steps)
+Live site: https://appycody58-byte.github.io/cody-d-warri-area-ai/
 
-1. Create a free account at github.com (use an email you control; never share your password).
-2. Tap **+ → New repository**. Name it: `cody-d-warri-area-ai`. Keep it **Public**. Create it.
-3. In the repo, tap **Add file → Upload files** and upload everything in this package:
-   `index.html`, `logo.webp`, and this `README.md`. Commit the upload.
-4. Go to **Settings → Pages**. Under "Build and deployment", choose
-   **Deploy from a branch**, branch **main**, folder **/(root)**. Save.
-5. Wait a few minutes. Your free address will be:
-   `https://YOUR-GITHUB-USERNAME.github.io/cody-d-warri-area-ai/`
-6. Share that link on WhatsApp, Facebook, TikTok, Instagram and Telegram.
+## Wetin you need today?
 
-## What works now (GitHub-only, free)
+The homepage answers in seconds with need-based entry points:
 
-- Hub: advert / announcement / birthday / promo / caption / news / invite generator
-- Voiceover Studio: Ekpan-style script generator + phone voice preview
-- Community News board and Store Locations (saved on each visitor's own phone for now)
-- Money tab: ₦500–₦2,000 shout-outs, ₦5,000 Creator Monthly, ₦15,000 Business Monthly
-- Share button + "Powered by Cody D WARRI AREA Ai" signature
+- **I need work** → Jobs & Hustle board
+- **I need customers** → Business & Store Directory
+- **I wan buy cheap** → Market & Prices board
+- **I need transport** → Transport fares, routes and road updates
+- **I need house** → Rent & Housing listings
+- **I need artisan** → Plumber, electrician, mechanic, tailor, hair and repairs
+- **I need help now** → Help, Safety & Emergency guidance
+- **I wan sell something** → Market & Prices posting
 
-## Next steps for the full ChatGPT-style version
+## Sections
 
-GitHub Pages hosts the front page only. For everyone to share the same news/stores,
-plus login and payments, connect next:
-1. **Supabase** (free tier) — accounts/login + shared news & store database
-2. **Paystack** — collect ₦ payments for voiceovers and business listings
-3. Later, when money enters: buy `codydwarriarea.ai` and point it at this same site.
-   (`.ai` domains are minimum 2 years and cost roughly $160–$200 for the 2 years —
-   confirm the exact live price at a registrar before paying.)
+- **Area Assistant** — rule-based Warri/Pidgin chat plus generator studio for
+  scripts, adverts, captions, birthday shoutouts, news write-ups, promos,
+  announcements, motivation and apology messages. Also guides CV/letters,
+  loans/savings scam warnings, jobs, housing, transport and safety.
+- **Community News** — power/water/road/security/school/community updates.
+- **Business & Stores** — shops, food vendors, POS/banking points, salons,
+  pharmacies/clinics (user-posted), phone/data/airtime sellers.
+- **Jobs & Hustle** — vacancies, I-need-work posts, apprenticeships.
+- **Market & Prices** — compare prices to avoid being cheated.
+- **Transport** — fares, routes, parks, road/traffic updates.
+- **Rent & Housing** — rooms, self-contain, flats, shops, land, I-need-house.
+- **Artisans & Repairs** — skilled handwork directory.
+- **Events** and **Lost & Found**.
+- **Help, Safety & Emergency** — scam/safety guidance and a place to save your
+  own verified contacts. No emergency numbers are invented.
+- **Education & Learn** — study-plan generator and learning topics.
+- **Health Information** — general education only, with disclaimer.
+- **Voiceover Studio** — Warri script preview with phone/browser voice.
+- **Money** — pricing (₦500–₦2,000 single, ₦5,000 Creator Monthly,
+  ₦15,000 Business Monthly) and WhatsApp-ready order message.
 
-## Honest limits
+Every board supports posting, category filtering, search, copy, WhatsApp share,
+and — where a phone/address is supplied — call, WhatsApp and directions links.
+Global search searches across all boards.
 
-- No income is guaranteed; prices above are the starting price list to test with real customers.
-- News/store posts are per-phone until the Supabase backend is connected.
-- The logo character is an original area-legend illustration, not any real person's likeness.
+## Trust and honest limits
+
+- Boards start **empty**. No real news, stores, prices, jobs, housing or
+  emergency numbers are invented as fact; only clearly labelled example
+  formats are shown.
+- This is a single self-contained `index.html` for GitHub Pages: no external
+  fonts or CDNs, mobile-first, works without a build step.
+- Posts currently save in each visitor's browser local storage. Shared
+  community posting, login and payments require connecting a backend
+  (planned: Supabase + Paystack), then optionally the `codydwarriarea.ai` domain.
+- Always verify jobs, prices, housing, businesses and news before paying anyone.
+  Never post PIN, password, OTP or full card numbers.
+- Health content is general information, not medical advice.
+
+## Deploy
+
+GitHub Pages: Settings → Pages → Deploy from a branch → `main` → `/(root)`.
+Pushing an updated `index.html` and `README.md` updates the live site.
