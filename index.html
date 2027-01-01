@@ -4,42 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
   <title>Cody D — Ekpan · Warri</title>
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0a0a0a">
   <link rel="manifest" href="manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <style>
     :root {
-      --bg: #050505;
-      --surface: #0e0e0e;
+      --bg: #0a0a0a;
+      --surface: #111111;
       --surface2: #161616;
-      --border: #252525;
-      --text: #f0f0f0;
-      --muted: #777;
-      --accent: #c9a227;
-      --green: #22c55e;
+      --border: #222;
+      --text: #e8e8e8;
+      --muted: #6b6b6b;
+      --accent: #b8952e;
+      --green: #1a9e4a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
+      font-size: 15px;
     }
 
     .app {
       display: flex;
       height: 100%;
-      max-width: 1100px;
+      max-width: 1080px;
       margin: 0 auto;
-      position: relative;
     }
 
     .sidebar {
-      width: 260px;
-      background: #0a0a0a;
+      width: 240px;
+      background: #0c0c0c;
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -47,45 +47,49 @@
       z-index: 20;
     }
     .sidebar-header {
-      padding: 22px 18px 16px;
+      padding: 20px 16px 18px;
       border-bottom: 1px solid var(--border);
     }
     .logo-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
     .logo {
-      width: 38px; height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #e8c65a, #c9a227 55%, #8a6d1a);
+      width: 32px; height: 32px;
+      border-radius: 6px;
+      background: #1a1a1a;
+      border: 1px solid #333;
       display: grid; place-items: center;
-      font-weight: 900; font-size: 15px; color: #111;
+      font-weight: 700; font-size: 12px; color: var(--accent);
+      letter-spacing: 0.5px;
     }
-    .brand-name { font-weight: 700; font-size: 15px; }
-    .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.6px; margin-top: 1px; }
+    .brand-name { font-weight: 600; font-size: 14px; letter-spacing: -0.2px; }
+    .brand-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .nav { flex: 1; overflow-y: auto; padding: 12px 8px; }
+    .nav { flex: 1; overflow-y: auto; padding: 10px 8px 20px; }
     .nav-label {
-      font-size: 10px; letter-spacing: 1.1px; text-transform: uppercase;
-      color: #555; padding: 12px 12px 6px; font-weight: 600;
+      font-size: 10px; letter-spacing: 0.9px; text-transform: uppercase;
+      color: #4a4a4a; padding: 14px 10px 5px; font-weight: 600;
     }
     .nav-item {
       display: block; width: 100%;
       text-align: left;
-      padding: 11px 14px;
-      border-radius: 8px;
-      font-size: 14px;
-      color: var(--muted);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: #8a8a8a;
       background: none; border: none;
       cursor: pointer;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
+      font-weight: 450;
     }
-    .nav-item:hover, .nav-item.active {
-      background: #161616;
+    .nav-item:hover { background: #151515; color: #ccc; }
+    .nav-item.active {
+      background: #1a1a1a;
       color: var(--text);
+      font-weight: 500;
     }
-    .nav-item.active { color: var(--accent); }
 
     .main {
       flex: 1;
@@ -98,18 +102,17 @@
     .main::before {
       content: "EKPAN";
       position: absolute;
-      top: 50%;
+      top: 48%;
       left: 50%;
-      transform: translate(-50%, -50%) rotate(-16deg);
-      font-size: clamp(90px, 20vw, 170px);
-      font-weight: 900;
-      letter-spacing: 10px;
-      color: rgba(201, 162, 39, 0.045);
+      transform: translate(-50%, -50%) rotate(-12deg);
+      font-size: clamp(70px, 16vw, 140px);
+      font-weight: 800;
+      letter-spacing: 12px;
+      color: rgba(184, 149, 46, 0.035);
       pointer-events: none;
       z-index: 0;
       white-space: nowrap;
       user-select: none;
-      text-shadow: 0 0 60px rgba(201, 162, 39, 0.06);
     }
 
     .topbar {
@@ -117,20 +120,29 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
       position: relative;
       z-index: 5;
       flex-shrink: 0;
+      background: rgba(10,10,10,0.85);
+    }
+    .top-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #999;
+      letter-spacing: 0.3px;
     }
     .icon-btn {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      background: var(--surface2);
-      border: none;
-      color: var(--text);
-      font-size: 16px;
+      width: 36px; height: 36px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #aaa;
+      font-size: 15px;
       display: grid; place-items: center;
       cursor: pointer;
     }
+    .icon-btn:hover { background: #151515; color: #ddd; }
 
     .chat-area {
       flex: 1;
@@ -143,64 +155,68 @@
     .msgs {
       flex: 1;
       overflow-y: auto;
-      padding: 16px 18px 8px;
+      padding: 20px 18px 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
     .msg {
-      max-width: 85%;
-      padding: 12px 15px;
-      border-radius: 16px;
-      font-size: 15px;
-      line-height: 1.45;
+      max-width: 82%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      line-height: 1.5;
       white-space: pre-wrap;
     }
     .msg.bot {
-      background: var(--surface2);
+      background: #141414;
+      border: 1px solid #1e1e1e;
       align-self: flex-start;
-      border-bottom-left-radius: 4px;
+      color: #d0d0d0;
     }
     .msg.me {
-      background: #143024;
-      color: #d0f0de;
+      background: #12261a;
+      border: 1px solid #1a3a28;
+      color: #c8e0d0;
       align-self: flex-end;
-      border-bottom-right-radius: 4px;
     }
 
     .chips {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding: 4px 16px 10px;
+      padding: 2px 16px 10px;
       scrollbar-width: none;
     }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
       flex-shrink: 0;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 7px 14px;
-      font-size: 13px;
-      color: var(--muted);
+      background: transparent;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      color: #888;
       cursor: pointer;
     }
+    .chip:hover { border-color: #3a3a3a; color: #bbb; }
 
     .composer-wrap {
-      padding: 10px 14px 18px;
+      padding: 10px 14px 16px;
       position: relative;
       z-index: 5;
       flex-shrink: 0;
+      border-top: 1px solid var(--border);
+      background: #0c0c0c;
     }
     .composer {
       display: flex;
       align-items: flex-end;
       gap: 10px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 8px 10px 8px 16px;
+      background: #111;
+      border: 1px solid #252525;
+      border-radius: 8px;
+      padding: 8px 10px 8px 14px;
     }
     .composer textarea {
       flex: 1;
@@ -208,91 +224,136 @@
       border: none;
       color: var(--text);
       font: inherit;
-      font-size: 15px;
+      font-size: 14.5px;
       resize: none;
-      max-height: 110px;
-      padding: 7px 0;
+      max-height: 100px;
+      padding: 6px 0;
       outline: none;
     }
     .composer textarea::placeholder { color: #555; }
     .send-btn {
-      width: 38px; height: 38px;
-      border-radius: 50%;
-      background: var(--green);
-      border: none;
-      color: #fff;
-      font-size: 17px;
-      font-weight: 700;
+      width: 34px; height: 34px;
+      border-radius: 6px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #ccc;
+      font-size: 15px;
+      font-weight: 600;
       display: grid; place-items: center;
       cursor: pointer;
       flex-shrink: 0;
     }
+    .send-btn:hover { background: #222; color: #fff; }
 
     .page-area {
       display: none;
       flex: 1;
       overflow-y: auto;
-      padding: 8px 18px 100px;
+      padding: 16px 18px 80px;
       position: relative;
       z-index: 5;
     }
     .page-area.active { display: block; }
-    .page-area h1 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
-    .page-area .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
-    .card {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 10px;
+    .page-area h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      letter-spacing: -0.3px;
     }
-    .card h3 { font-size: 15px; margin-bottom: 3px; }
-    .meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .empty { text-align: center; padding: 50px 16px; color: var(--muted); font-size: 14px; }
-    .empty b { display: block; color: var(--text); margin-bottom: 6px; }
+    .page-area .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    .card {
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      font-size: 14.5px;
+      font-weight: 550;
+      margin-bottom: 3px;
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .empty b {
+      display: block;
+      color: #999;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
     input, textarea, select {
       width: 100%;
-      background: #111;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: #0e0e0e;
+      border: 1px solid #252525;
+      border-radius: 6px;
       color: var(--text);
-      padding: 11px 13px;
+      padding: 10px 12px;
       font: inherit;
-      margin: 5px 0 11px;
+      font-size: 14px;
+      margin: 4px 0 10px;
       outline: none;
     }
-    label { font-size: 13px; color: var(--muted); }
+    input:focus, textarea:focus, select:focus {
+      border-color: #3a3a3a;
+    }
+    label {
+      font-size: 12px;
+      color: #777;
+      font-weight: 500;
+    }
     .btn {
-      background: var(--accent);
-      color: #111;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-weight: 600;
-      font-size: 14px;
+      background: #1a1a1a;
+      color: #ddd;
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-weight: 500;
+      font-size: 13.5px;
       cursor: pointer;
     }
+    .btn:hover { background: #222; color: #fff; }
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
     .btn-ghost {
       background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 14px;
+      border: 1px solid #2a2a2a;
+      color: #aaa;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
     }
     .toast {
       position: fixed;
-      bottom: 90px;
+      bottom: 80px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #fff;
+      transform: translateX(-50%) translateY(16px);
+      background: #e8e8e8;
       color: #111;
-      padding: 10px 18px;
-      border-radius: 8px;
+      padding: 9px 16px;
+      border-radius: 6px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       opacity: 0;
-      transition: all 0.25s;
+      transition: all 0.2s;
       z-index: 100;
       pointer-events: none;
     }
@@ -303,7 +364,7 @@
         position: fixed;
         top: 0; left: 0; bottom: 0;
         transform: translateX(-100%);
-        transition: transform 0.25s ease;
+        transition: transform 0.22s ease;
         z-index: 50;
       }
       .sidebar.open { transform: translateX(0); }
@@ -311,7 +372,7 @@
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(0,0,0,0.55);
+        background: rgba(0,0,0,0.6);
         z-index: 40;
       }
       .backdrop.show { display: block; }
@@ -336,9 +397,9 @@
       </div>
       <nav class="nav">
         <div class="nav-label">Main</div>
-        <button class="nav-item active" data-page="chat" onclick="showChat()">Chat with Cody</button>
+        <button class="nav-item active" data-page="chat" onclick="showChat()">Chat</button>
 
-        <div class="nav-label">Area</div>
+        <div class="nav-label">Area Boards</div>
         <button class="nav-item" data-page="news" onclick="showBoard('news')">Community News</button>
         <button class="nav-item" data-page="business" onclick="showBoard('business')">Businesses</button>
         <button class="nav-item" data-page="jobs" onclick="showBoard('jobs')">Jobs & Hustle</button>
@@ -347,7 +408,7 @@
         <button class="nav-item" data-page="housing" onclick="showBoard('housing')">Housing</button>
         <button class="nav-item" data-page="artisans" onclick="showBoard('artisans')">Artisans</button>
 
-        <div class="nav-label">More</div>
+        <div class="nav-label">Tools</div>
         <button class="nav-item" data-page="events" onclick="showBoard('events')">Events</button>
         <button class="nav-item" data-page="lostfound" onclick="showBoard('lostfound')">Lost & Found</button>
         <button class="nav-item" data-page="generator" onclick="showPage('generator')">Generator</button>
@@ -360,8 +421,8 @@
     <div class="main">
       <div class="topbar">
         <button class="icon-btn menu-toggle" onclick="openMenu()">☰</button>
-        <div style="font-size:14px;font-weight:600;color:var(--muted)" id="topTitle">Chat</div>
-        <div style="width:40px"></div>
+        <div class="top-title" id="topTitle">Chat</div>
+        <div style="width:36px"></div>
       </div>
 
       <div class="chat-area" id="chatArea">
@@ -369,7 +430,7 @@
         <div class="chips" id="chatChips"></div>
         <div class="composer-wrap">
           <div class="composer">
-            <textarea id="chatInput" rows="1" placeholder="Ask anything..."></textarea>
+            <textarea id="chatInput" rows="1" placeholder="Message Cody..."></textarea>
             <button class="send-btn" onclick="sendChat()">↑</button>
           </div>
         </div>
@@ -383,29 +444,26 @@
 
   <script>
     const $ = id => document.getElementById(id);
-    function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+    function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000)}
     function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
     function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
     function esc(s){return String(s||"").replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">")}
 
     const BOARDS = {
-      news:{title:"Community News",sub:"Power, water, road & community updates.",fields:[["title","Headline"],["area","Area"],["details","Details"],["poster","Your name"]]},
-      business:{title:"Businesses",sub:"Shops, POS, food, salons and services.",fields:[["title","Business name"],["area","Area"],["phone","Phone"],["details","What you offer"],["poster","Owner"]]},
-      jobs:{title:"Jobs & Hustle",sub:"Work and people looking for work. Never pay release fees.",fields:[["title","Title"],["area","Location"],["pay","Pay"],["phone","Contact"],["details","Details"],["poster","Poster"]]},
-      market:{title:"Market Prices",sub:"Compare prices. Add market name and time.",fields:[["title","Item + Price"],["area","Market"],["details","Notes"],["poster","Your name"]]},
+      news:{title:"Community News",sub:"Power, water, road and community updates. Facts only.",fields:[["title","Headline"],["area","Area"],["details","Details"],["poster","Your name"]]},
+      business:{title:"Businesses",sub:"Shops, POS, food, salons and local services.",fields:[["title","Business name"],["area","Area"],["phone","Phone"],["details","What you offer"],["poster","Owner"]]},
+      jobs:{title:"Jobs & Hustle",sub:"Work opportunities and people looking for work. Never pay release fees.",fields:[["title","Title"],["area","Location"],["pay","Pay"],["phone","Contact"],["details","Details"],["poster","Poster"]]},
+      market:{title:"Market Prices",sub:"Compare prices. Always include market name and time.",fields:[["title","Item + Price"],["area","Market"],["details","Notes"],["poster","Your name"]]},
       transport:{title:"Transport",sub:"Fares, routes and road updates.",fields:[["title","Route / Update"],["area","From – To"],["details","Details"],["poster","Your name"]]},
-      housing:{title:"Housing",sub:"Rooms, flats, shops. Inspect before paying.",fields:[["title","Type + Area"],["area","Location"],["pay","Rent"],["phone","Contact"],["details","Details"],["poster","Poster"]]},
+      housing:{title:"Housing",sub:"Rooms, flats, shops. Inspect before any payment.",fields:[["title","Type + Area"],["area","Location"],["pay","Rent"],["phone","Contact"],["details","Details"],["poster","Poster"]]},
       artisans:{title:"Artisans",sub:"Plumbers, electricians, mechanics, tailors.",fields:[["title","Skill"],["area","Area"],["phone","Phone"],["details","Details"],["poster","Name"]]},
       events:{title:"Events",sub:"Meetings, programmes, celebrations.",fields:[["title","Event"],["area","Venue"],["when","Date"],["phone","Contact"],["details","Details"],["poster","Organiser"]]},
-      lostfound:{title:"Lost & Found",sub:"Lost or found items. No sensitive data.",fields:[["title","Item"],["area","Area"],["when","Date"],["phone","Contact"],["details","Description"],["poster","Name"]]}
+      lostfound:{title:"Lost & Found",sub:"Lost or found items. Do not post sensitive numbers.",fields:[["title","Item"],["area","Area"],["when","Date"],["phone","Contact"],["details","Description"],["poster","Name"]]}
     };
 
     function openMenu(){ $("sidebar").classList.add("open"); $("backdrop").classList.add("show"); }
     function closeMenu(){ $("sidebar").classList.remove("open"); $("backdrop").classList.remove("show"); }
-
-    function setActive(id){
-      document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.page === id));
-    }
+    function setActive(id){ document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.page === id)); }
 
     function showChat(){
       $("chatArea").style.display = "flex";
@@ -428,13 +486,13 @@
       $("pageArea").innerHTML = `
         <h1>${esc(b.title)}</h1>
         <p class="sub">${esc(b.sub)}</p>
-        <button class="btn" style="margin-bottom:14px" onclick="showForm('${id}')">+ New Post</button>
+        <button class="btn btn-primary" style="margin-bottom:14px" onclick="showForm('${id}')">New post</button>
         <div id="formArea"></div>
         <div id="listArea">${list.length ? list.map(p => `
           <div class="card">
             <h3>${esc(p.title)}</h3>
             <div class="meta">${esc(p.area||"")} ${p.poster?"· "+esc(p.poster):""} ${p.phone?"· "+esc(p.phone):""}</div>
-            <div style="font-size:14px;color:var(--muted)">${esc(p.details||p.pay||"")}</div>
+            <div style="font-size:13.5px;color:#999;line-height:1.4">${esc(p.details||p.pay||"")}</div>
           </div>`).join("") : `<div class="empty"><b>No posts yet</b>Be the first to post.</div>`}
         </div>`;
       closeMenu();
@@ -446,7 +504,7 @@
         <label>${esc(f[1])}</label>
         <${f[0]==="details"?"textarea rows=3":"input"} id="f_${f[0]}">
       `).join("")}
-        <button class="btn" onclick="savePost('${id}')">Save</button>
+        <button class="btn btn-primary" onclick="savePost('${id}')">Save</button>
         <button class="btn-ghost" style="margin-left:8px" onclick="$('formArea').innerHTML=''">Cancel</button>
       </div>`;
     }
@@ -472,33 +530,33 @@
         $("topTitle").textContent = "Generator";
         $("pageArea").innerHTML = `
           <h1>Generator</h1>
-          <p class="sub">Scripts, adverts, captions.</p>
+          <p class="sub">Scripts, adverts and captions.</p>
           <label>Type</label>
           <select id="genType"><option>Voiceover script</option><option>Business advert</option><option>Social caption</option><option>Birthday shoutout</option><option>Announcement</option></select>
           <label>Style</label>
           <select id="genStyle"><option>Ekpan Deep</option><option>Serious Hustler</option><option>Market Mama</option><option>Advert Voice</option></select>
           <label>Details</label>
           <textarea id="genTopic" rows="3"></textarea>
-          <button class="btn" onclick="runGen()">Generate</button>
-          <div class="card" id="genOut" style="margin-top:14px;min-height:50px;color:var(--muted)">Result</div>`;
+          <button class="btn btn-primary" onclick="runGen()">Generate</button>
+          <div class="card" id="genOut" style="margin-top:14px;min-height:48px;color:#666">Result appears here</div>`;
       } else if(id === "voice"){
         $("topTitle").textContent = "Voice Studio";
         $("pageArea").innerHTML = `
           <h1>Voice Studio</h1>
           <p class="sub">Preview with browser voice.</p>
           <textarea id="voiceText" rows="5" placeholder="Paste script..."></textarea>
-          <button class="btn" onclick="speak()">Speak</button>`;
+          <button class="btn btn-primary" onclick="speak()">Speak</button>`;
       } else if(id === "help"){
         $("topTitle").textContent = "Help & Safety";
         $("pageArea").innerHTML = `
           <h1>Help & Safety</h1>
-          <p class="sub">No emergency numbers are invented.</p>
-          <div class="card" style="border-color:#4a2020;color:#e8b4b0">
-            <b>If in danger:</b> Move to safety and contact official services with a number you verified yourself.
+          <p class="sub">No emergency numbers are invented here.</p>
+          <div class="card" style="border-color:#3a2020">
+            <div style="color:#c9a0a0;font-size:14px"><b>If you are in danger:</b> Move to safety and contact official services using a number you verified yourself.</div>
           </div>
-          <div class="card" style="margin-top:10px">
+          <div class="card" style="margin-top:8px">
             <h3>Before you pay</h3>
-            <ul style="margin:8px 0 0 16px;color:var(--muted);font-size:14px">
+            <ul style="margin:8px 0 0 16px;color:#888;font-size:13.5px;line-height:1.6">
               <li>Verify the person</li>
               <li>Never pay release fees for jobs</li>
               <li>Meet in public first</li>
@@ -509,16 +567,17 @@
         $("topTitle").textContent = "Pricing";
         $("pageArea").innerHTML = `
           <h1>Pricing</h1>
-          <div class="card"><div style="font-size:12px;color:var(--muted)">SINGLE</div><div style="font-size:24px;font-weight:700;color:var(--accent)">₦500–₦2,000</div></div>
-          <div class="card"><div style="font-size:12px;color:var(--muted)">CREATOR / MONTH</div><div style="font-size:24px;font-weight:700;color:var(--accent)">₦5,000</div></div>
-          <div class="card"><div style="font-size:12px;color:var(--muted)">BUSINESS / MONTH</div><div style="font-size:24px;font-weight:700;color:var(--accent)">₦15,000</div></div>`;
+          <p class="sub">Clear rates for services.</p>
+          <div class="card"><div style="font-size:11px;color:#666;letter-spacing:0.5px">SINGLE</div><div style="font-size:22px;font-weight:600;color:var(--accent);margin-top:4px">₦500 – ₦2,000</div></div>
+          <div class="card"><div style="font-size:11px;color:#666;letter-spacing:0.5px">CREATOR / MONTH</div><div style="font-size:22px;font-weight:600;color:var(--accent);margin-top:4px">₦5,000</div></div>
+          <div class="card"><div style="font-size:11px;color:#666;letter-spacing:0.5px">BUSINESS / MONTH</div><div style="font-size:22px;font-weight:600;color:var(--accent);margin-top:4px">₦15,000</div></div>`;
       }
     }
 
     function runGen(){
       const t=$("genType").value, s=$("genStyle").value, d=$("genTopic").value.trim()||"general";
       $("genOut").textContent = `[${s} — ${t}]\n\n${d}\n\n— Cody D · Ekpan`;
-      $("genOut").style.color = "var(--text)";
+      $("genOut").style.color = "#ccc";
     }
     function speak(){
       const t = $("voiceText")?.value.trim();
@@ -565,7 +624,7 @@
         chat.push({r:"bot", t:botReply(v)});
         store("codyd_chat", chat);
         renderChat();
-      }, 450);
+      }, 400);
     }
 
     $("chatInput")?.addEventListener("keydown", e => {
