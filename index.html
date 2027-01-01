@@ -1,5 +1,283 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cody D WARRI AREA Ai — Ekpan · Warri · Delta</title>
-<!-- truncated for safety - will use full in next if needed -->
+<title>Cody D WARRI AREA Ai | Warri · Ekpan · Delta</title>
+<meta name="description" content="Cody D WARRI AREA Ai: Warri and Ekpan community super-app. AI assistant, community news, business directory, jobs, market prices, transport updates, events, lost and found, learning, health information and voiceover studio.">
+<meta name="theme-color" content="#07090c">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cody D Warri">
+<link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/236298554?v=4">
+<style>
+:root{--bg:#07090c;--panel:#10141a;--panel2:#151b23;--line:#26303d;--text:#f2f0e9;--muted:#a7b0bc;--gold:#c9a227;--gold2:#e8c65a;--green:#149a63;--green2:#0d6e47;--danger:#c0392b;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--gold2)}button{font:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(7,9,12,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:12px;padding:12px 0}
+.mark{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:linear-gradient(145deg,var(--gold),#7a5c00);display:grid;place-items:center;color:#0a0a0a;font-weight:900;font-size:20px;letter-spacing:-1px}
+.brand{line-height:1.15}.brand b{font-size:17px;letter-spacing:.4px}.brand span{display:block;color:var(--muted);font-size:12px;letter-spacing:1.6px;text-transform:uppercase}
+.top-actions{margin-left:auto;display:flex;gap:8px}
+.btn{background:var(--gold);color:#111;border:0;border-radius:999px;padding:11px 18px;font-weight:800}
+.btn:hover{background:var(--gold2)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.green{background:var(--green);color:#fff}.btn.small{padding:8px 13px;font-size:14px}.btn.danger{background:transparent;color:#ff8a7a;border:1px solid #5a2a24}
+.hero{padding:56px 0 40px;background:radial-gradient(900px 420px at 85% -10%,rgba(20,154,99,.28),transparent 60%),radial-gradient(800px 400px at 0% 0%,rgba(201,162,39,.22),transparent 55%)}
+.eyebrow{color:var(--gold2);letter-spacing:2.4px;text-transform:uppercase;font-size:12px;font-weight:800}
+h1{font-size:clamp(36px,7vw,68px);line-height:1.02;margin:14px 0;letter-spacing:-.5px;max-width:14ch}
+h1 em{font-style:normal;color:var(--gold2)}
+.lede{color:#d6dbe2;font-size:clamp(16px,2.4vw,20px);max-width:62ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:36px}
+.stat{background:rgba(16,20,26,.8);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat b{font-size:24px;color:var(--gold2);display:block}.stat span{color:var(--muted);font-size:13px}
+nav.tabs{position:sticky;top:69px;z-index:40;background:rgba(7,9,12,.96);border-bottom:1px solid var(--line)}
+.tabs-in{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.tabs-in::-webkit-scrollbar{display:none}
+.tab{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:999px;padding:9px 15px;font-weight:700;white-space:nowrap}
+.tab.active{background:var(--panel2);color:var(--text);border-color:var(--gold)}
+main{padding:28px 0 70px}section.page{display:none}section.page.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+h2{font-size:clamp(26px,4.5vw,38px);margin:0 0 8px;letter-spacing:-.3px}h3{margin:0 0 8px}
+.sub{color:var(--muted);max-width:70ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card:hover{border-color:#3a4656}.card p{color:var(--muted);margin:6px 0 14px}
+.kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:800}
+input,textarea,select{width:100%;background:#0b0f14;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:6px 0 14px;font:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+label{font-weight:700;font-size:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.row{grid-template-columns:1fr}.top-actions .ghost{display:none}}
+.toolbar{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:start}@media(max-width:720px){.toolbar{grid-template-columns:1fr}}
+.post{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:12px 0}
+.post h3{font-size:19px}.meta{color:var(--muted);font-size:13px}.tag{display:inline-block;border:1px solid var(--green2);color:#7fe0b2;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.tag.gold{border-color:#6b5510;color:var(--gold2)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.empty{border:1.5px dashed #33404f;border-radius:var(--radius);padding:34px 20px;text-align:center;color:var(--muted)}
+.empty b{color:var(--text);font-size:18px;display:block;margin-bottom:6px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:6px 20px;margin:14px 0}
+summary{cursor:pointer;font-weight:800;padding:14px 0}
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.msgs{display:flex;flex-direction:column;gap:10px;max-height:480px;overflow:auto;padding:4px 2px 14px}
+.msg{max-width:86%;padding:13px 16px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--green2);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.chip:hover{border-color:var(--gold)}
+.output{background:#0b0f14;border:1px solid var(--line);border-radius:12px;padding:16px;white-space:pre-wrap;min-height:90px}
+.price{font-size:32px;font-weight:900;color:var(--gold2)}.price small{font-size:14px;color:var(--muted);font-weight:600}
+.notice{border-left:4px solid var(--gold);background:#171408;padding:14px 16px;border-radius:0 12px 12px 0;margin:16px 0;color:#e8dfc2}
+.notice.red{border-color:var(--danger);background:#1c0d0b;color:#f3d2cc}
+ul.tight{margin:8px 0;padding-left:20px;color:#d6dbe2}ul.tight li{margin:6px 0}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted)}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#fff;color:#111;font-weight:800;padding:13px 20px;border-radius:999px;z-index:99;transition:transform .25s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+
+/* CHAT-FIRST */
+.hero{display:none}
+main{padding-top:14px}
+.chat-shell{max-width:820px;margin:0 auto;background:linear-gradient(180deg,#10161f,#0b0f14);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);background:rgba(21,27,35,.85)}
+.avatar{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;color:#111;background:radial-gradient(circle at 30% 25%,#ffe58a,var(--gold) 55%,#7a5c00);border:2px solid var(--green)}
+.chat-head h2{font-size:20px;margin:0}.chat-head .status{color:#7fe0b2;font-size:13px;font-weight:700}
+.chat-head .status:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ecc71;margin-right:6px}
+.chat-head .spacer{margin-left:auto}
+.msgs{max-height:none;min-height:46vh;padding:22px 18px 10px;gap:16px}
+.msg-row{display:flex;gap:10px;align-items:flex-start}
+.msg-row.me{justify-content:flex-end}
+.msg-row .mini{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;color:#111;background:radial-gradient(circle at 30% 25%,#ffe58a,var(--gold) 55%,#7a5c00)}
+.msg{max-width:88%;font-size:16px}
+.msg .who{font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--gold2);margin-bottom:4px;text-transform:uppercase}
+.msg.me .who{color:#bff0d4}
+.msg .copybtn{margin-top:8px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.typing{display:inline-flex;gap:5px;padding:14px 16px}.typing i{width:8px;height:8px;border-radius:50%;background:var(--gold2);animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.chips{padding:4px 18px 12px;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{white-space:nowrap}
+.composer{position:sticky;bottom:0;display:flex;gap:10px;align-items:flex-end;padding:14px;background:rgba(11,15,20,.97);border-top:1px solid var(--line)}
+.composer textarea{flex:1;margin:0;border-radius:18px;resize:none;max-height:140px}
+.sendbtn{width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:22px;font-weight:900}
+.sendbtn:hover{background:var(--green2)}
+.chat-note{padding:0 18px 14px;color:var(--muted);font-size:12px;text-align:center}
+.quickgrid{max-width:820px;margin:18px auto 0}
+@media(max-width:640px){.msgs{padding:18px 12px 8px;min-height:52vh}.msg{max-width:92%}.chat-shell{border-radius:18px}main{padding-bottom:24px}}
+</style></head><body>
+<header class="topbar"><div class="wrap topbar-in">
+<div class="mark" aria-hidden="true">CD</div>
+<div class="brand"><b>CODY D WARRI AREA Ai</b><span>Ekpan · Warri · Delta</span></div>
+<div class="top-actions"><button class="btn ghost small" onclick="go('help')">Help &amp; Safety</button><button class="btn small" onclick="shareSite()">Share</button></div>
+</div></header>
+<div class="hero"><div class="wrap">
+<div class="eyebrow">The community super-app for area</div>
+<h1>Everything Warri need, <em>for one place.</em></h1>
+<p class="lede">News from the community. Businesses and store locations. Jobs and hustle. Market prices. Transport updates. Events, lost and found, learning, health information and a Warri voiceover studio — built for Ekpan, Warri and Delta, in proper area style. No be Lagos.</p>
+<div class="hero-cta">
+<button class="btn" onclick="go('assistant')">Talk to the Assistant</button>
+<button class="btn ghost" onclick="go('news')">Community News</button>
+<button class="btn ghost" onclick="go('business')">Find a Business</button>
+<button class="btn ghost" onclick="go('jobs')">Jobs &amp; Hustle</button>
+</div>
+<div class="stats" id="stats"></div>
+</div></div>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabs-in" id="tabs"></div></nav>
+<main class="wrap">
+<section class="page" id="page-home">
+<div class="chat-shell">
+<div class="chat-head"><div class="avatar" aria-hidden="true">C</div>
+<div><h2>Cody</h2><div class="status">Online · Cody D WARRI AREA Ai</div></div>
+<div class="spacer"></div><button class="btn ghost small" onclick="clearChat()">Clear chat</button></div>
+<div class="msgs" id="chatMsgs" aria-live="polite"></div>
+<div class="chips" id="chatChips"></div>
+<div class="composer">
+<textarea id="chatInput" rows="1" placeholder="Message Cody… wetin you need today?" aria-label="Message Cody"></textarea>
+<button class="sendbtn" onclick="sendChat()" aria-label="Send message">↑</button>
+</div>
+<div class="chat-note">Cody fit make mistake — verify prices, jobs and news before you pay anybody. No send PIN, password or OTP.</div>
+</div>
+<div class="quickgrid">
+<div class="toolbar"><input id="globalSearch" type="search" placeholder="Search news, businesses, jobs, prices, events…" aria-label="Search everything"><select id="globalScope" aria-label="Search scope"><option value="">Everywhere</option></select><button class="btn" onclick="runGlobalSearch()">Search</button></div>
+<div id="globalResults"></div>
+<div id="homeGrid" style="margin-top:18px"></div>
+<div class="notice"><b>How this version works:</b> chat and posts save on this phone/browser until shared backend, login and payments connect. Boards start empty — no fake news, prices or jobs.</div>
+</div>
+</section>
+<section class="page" id="page-assistant">
+<h2>Generator Studio</h2>
+<p class="sub">Scripts, adverts, captions, birthday shoutouts, news write-ups and promos — or just chat with Cody for the Chat tab.</p>
+<button class="btn" onclick="go('home')">Chat with Cody</button>
+<details><summary>Generator studio — scripts, adverts, captions and more</summary>
+<div class="row"><div><label for="genType">What to generate</label><select id="genType">
+<option value="script">Voiceover script</option><option value="advert">Business advert</option><option value="caption">Social media caption</option>
+<option value="birthday">Birthday shoutout</option><option value="news">News write-up</option><option value="promo">Business promo / price list</option>
+<option value="motivation">Motivation yarn</option><option value="announcement">Community announcement</option><option value="apology">Apology message</option>
+</select></div>
+<div><label for="genStyle">Style</label><select id="genStyle"><option>Ekpan Deep</option><option>Funny Skit</option><option>Serious Hustler</option><option>Market Mama</option><option>Advert Voice</option><option>Respectful Elder</option></select></div></div>
+<label for="genTopic">Topic / details</label><textarea id="genTopic" rows="3" placeholder="Example: NEPA take light again, generator don tire"></textarea>
+<button class="btn" onclick="runGenerator()">Generate</button>
+<button class="btn ghost" onclick="copyText(document.getElementById('genOut').textContent)">Copy result</button>
+<button class="btn ghost" onclick="sendToVoice()">Send to Voice Studio</button>
+<div class="output" id="genOut" style="margin-top:14px">Your generated work go show here.</div>
+</details>
+</section>
+<div id="boardPages"></div>
+<section class="page" id="page-help">
+<h2>Help, Safety &amp; Emergency</h2>
+<p class="sub">For real emergency, use official numbers you trust and verify them yourself. This page no go invent phone numbers — save your own verified contacts below so dem dey handy.</p>
+<div class="notice red"><b>If life dey danger now:</b> move to a safe public place if you fit, call a trusted person near you, and contact the official emergency/security/medical service for your area using a number you have verified. No wait for this website.</div>
+<div class="grid">
+<div class="card"><div class="kicker">Stay safe</div><h3>Before you pay anybody</h3><ul class="tight"><li>Verify the person, shop and price first.</li><li>No send money for job, gift, package or release fee wey you no confirm.</li><li>Meet for public place for first transaction.</li><li>Keep receipt/screenshot of every payment.</li><li>If offer too sweet, shine your eye — na warning sign.</li></ul></div>
+<div class="card"><div class="kicker">Community</div><h3>Report a problem</h3><p>Fake post, scam, wrong price or unsafe behaviour? Warn others for Community News with facts only — no accuse person without evidence — and contact admin through the Money page order form.</p><button class="btn ghost small" onclick="go('news')">Post a community alert</button></div>
+<div class="card"><div class="kicker">Your contacts</div><h3>Saved verified contacts</h3><p>Numbers wey you don verify yourself — family, doctor, mechanic, security, landlord.</p><div id="myContacts"></div></div>
+</div>
+<details open><summary>Add a verified contact</summary>
+<div class="row"><div><label for="contactName">Name / service</label><input id="contactName" placeholder="Example: My doctor"></div>
+<div><label for="contactPhone">Phone number (verified by you)</label><input id="contactPhone" inputmode="tel" placeholder="Enter number you trust"></div></div>
+<button class="btn" onclick="saveContact()">Save contact</button></details>
+</section>
+<section class="page" id="page-learn">
+<h2>Education &amp; Learn</h2>
+<p class="sub">Free learning tools for students, creators and hustlers. Pick a topic or generate a study plan.</p>
+<div class="grid" id="learnGrid"></div>
+</section>
+<section class="page" id="page-health">
+<h2>Health Information</h2>
+<p class="sub">General education only. Not medical advice. Always confirm with a verified clinic or pharmacy in Warri.</p>
+<div class="grid" id="healthGrid"></div>
+</section>
+<section class="page" id="page-voice">
+<h2>Voice Studio</h2>
+<p class="sub">Preview Warri-style scripts with your phone or browser voice. Adjust speed and copy for recording.</p>
+<label for="voiceText">Script</label>
+<textarea id="voiceText" rows="6" placeholder="Paste or write the script here..."></textarea>
+<div class="row">
+<div><label for="voiceSpeed">Speed</label><select id="voiceSpeed"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></div>
+</div>
+<button class="btn" onclick="speakVoice()">Speak Preview</button>
+<button class="btn ghost" onclick="copyText(document.getElementById('voiceText').value)">Copy Script</button>
+</section>
+<section class="page" id="page-money">
+<h2>Money & Orders</h2>
+<p class="sub">Clear pricing for voiceovers and monthly plans. Place order via WhatsApp-ready message.</p>
+<div class="grid">
+<div class="card"><div class="kicker">Single</div><div class="price">₦500–₦2,000</div><p>One voiceover or script</p></div>
+<div class="card"><div class="kicker">Creator</div><div class="price">₦5,000 <small>/month</small></div><p>Monthly creator support</p></div>
+<div class="card"><div class="kicker">Business</div><div class="price">₦15,000 <small>/month</small></div><p>Business monthly plan</p></div>
+</div>
+<details open><summary>Place an order</summary>
+<label for="orderName">Your name</label><input id="orderName">
+<label for="orderService">Service</label><select id="orderService"><option>Single voiceover</option><option>Creator Monthly</option><option>Business Monthly</option><option>Custom</option></select>
+<label for="orderDetails">Details</label><textarea id="orderDetails" rows="3"></textarea>
+<button class="btn" onclick="orderWhatsApp()">Generate WhatsApp Order Message</button>
+<div class="output" id="orderOut" style="margin-top:14px"></div>
+</details>
+</section>
+<footer><div class="wrap foot-grid">
+<div><b>Cody D WARRI AREA Ai</b><br>Ekpan · Warri · Delta<br>Warri no dey carry last.</div>
+<div>Chat and posts currently save on this device only. Shared backend coming next.</div>
+<div>Always verify jobs, prices and news before you pay. No PIN, OTP or full card numbers.</div>
+</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+async function copyText(t){if(!t||!String(t).trim()){toast("Nothing to copy yet");return}try{await navigator.clipboard.writeText(t);toast("Copied")}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(_){}ta.remove();toast("Copied")}}
+function downloadText(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+const siteUrl=()=>location.href.split("#")[0];
+async function shareSite(){const data={title:"Cody D WARRI AREA Ai",text:"Cody D WARRI AREA Ai — Ekpan/Warri community news, businesses, jobs, market prices, transport, events and voiceover studio. Warri no dey carry last.",url:siteUrl()};if(navigator.share){try{await navigator.share(data);return}catch(e){}}copyText(data.text+" "+data.url)}
+function shareLinks(text){const u=encodeURIComponent(siteUrl()),t=encodeURIComponent(text||"Cody D WARRI AREA Ai — Warri no dey carry last.");return [`https://wa.me/?text=${t}%20${u}`,`https://twitter.com/intent/tweet?text=${t}&url=${u}`]}
+const BOARDS=[{id:"news",label:"Community News",kicker:"Ekpan · Warri · Delta",title:"Community News",sub:"Real updates from people for area — power, water, road, security alerts, announcements. Post facts, add time and location, no rumour as fact.",cats:["Announcement","Power / Light","Water","Road / Traffic","Security Alert","School","Church / Mosque","Sports","Other"],hint:"Example format only: Title: Light don come for [area]. Details: time e come, area affected. Posted by: your name.",fields:[["title","Headline","text"],["area","Area / location","text"],["details","Details — wetin happen, when, who e affect","textarea"],["poster","Your name","text"]]},
+{id:"business",label:"Business & Stores",kicker:"Find customers · Find shops",title:"Store Locations & Business Directory",sub:"Shops, food vendors, POS/banking points, salons, pharmacies, phone/data sellers and every legit business for area. Add yours make customers find you.",cats:["Food Vendor","POS / Banking","Provision Store","Salon / Barber","Pharmacy / Clinic","Phone / Data / Airtime","Fashion / Tailor","Electronics","Building Materials","Other Business"],hint:"Example format only: Business name, wetin you sell, exact area/address, phone/WhatsApp, opening hours.",fields:[["title","Business name","text"],["area","Area / address","text"],["phone","Phone / WhatsApp","tel"],["details","Wetin you sell/do, hours, price range if you wan add","textarea"],["poster","Owner / poster name","text"]]},
+{id:"jobs",label:"Jobs & Hustle",kicker:"Find work · Find workers",title:"Jobs & Hustle Board",sub:"Work wey dey, workers wey dey find work, apprenticeship and daily hustle. Verify employer before you pay anything — legit job no suppose collect release fee.",cats:["Job Vacancy","I Need Work","Apprenticeship","Daily / Casual Work","Remote / Online","Sales / Marketing","Driving","Teaching","Other"],hint:"Example format only: Job title, location, pay range, requirements, how to apply, closing date.",fields:[["title","Job title / work you need","text"],["area","Location","text"],["pay","Pay / salary range","text"],["phone","Contact phone / WhatsApp","tel"],["details","Requirements, duties, how to apply","textarea"],["poster","Poster name / company","text"]]},
+{id:"market",label:"Market & Prices",kicker:"No let dem cheat you",title:"Market & Prices Board",sub:"Compare prices before you buy — foodstuff, fuel, gas, building materials, phones, data. Post price with market name and date so others fit verify.",cats:["Foodstuff","Fuel","Gas","Building Materials","Phone / Data","Other"],hint:"Example format only: Item, price, market, date, measure.",fields:[["title","Item + Price","text"],["area","Market / location","text"],["details","Measure, time, extra note","textarea"],["poster","Your name","text"]]},
+{id:"transport",label:"Transport",kicker:"Fares · Routes · Road updates",title:"Transport",sub:"Keke, drop, bus fares, routes and current road/traffic updates for Warri and environs.",cats:["Fare Update","Route Info","Road / Traffic","Park Info","Other"],hint:"Example: From X to Y, fare ₦xxx, time, condition.",fields:[["title","Route or update","text"],["area","From – To / location","text"],["details","Fare, time, condition","textarea"],["poster","Your name","text"]]},
+{id:"housing",label:"Rent & Housing",kicker:"Rooms · Flats · Shops · Land",title:"Rent & Housing",sub:"Rooms, self-contain, flats, shops and land. Always verify landlord and property in person before you pay.",cats:["Room","Self Contain","Flat","Shop","Land","I Need House","Other"],hint:"Example: Type, area, rent, contact, inspection info.",fields:[["title","Type + Area","text"],["area","Exact location","text"],["pay","Rent / price","text"],["phone","Contact","tel"],["details","Details, agent or landlord","textarea"],["poster","Poster name","text"]]},
+{id:"artisans",label:"Artisans & Repairs",kicker:"Skilled handwork",title:"Artisans & Repairs",sub:"Plumber, electrician, mechanic, tailor, hair stylist, carpenter, AC/fridge repair, generator repair — find trusted handwork or advertise your skill.",cats:["Plumber","Electrician","Mechanic","Tailor / Fashion","Hair / Barber","Carpenter","AC / Fridge","Generator","Painter","Other Skill"],hint:"Example: Skill, area you cover, experience, phone, starting price.",fields:[["title","Skill / service","text"],["area","Area you cover","text"],["phone","Phone / WhatsApp","tel"],["price","Starting price (₦) optional","text"],["details","Experience, work hours","textarea"],["poster","Your name / business","text"]]},
+{id:"events",label:"Events",kicker:"Party · Church · School · Sport",title:"Events",sub:"Weddings, burials, church/mosque programmes, school events, football, community meetings and celebrations.",cats:["Community Meeting","Church / Mosque","Wedding / Party","Burial","School","Football / Sports","Music / Show","Other"],hint:"Example: Event name, date/time, venue, contact.",fields:[["title","Event name","text"],["area","Venue / area","text"],["when","Date & time","text"],["phone","Contact phone / WhatsApp","tel"],["details","Details, ticket/entry info if any","textarea"],["poster","Organiser name","text"]]},
+{id:"lostfound",label:"Lost & Found",kicker:"Help return am",title:"Lost & Found",sub:"Lost phone, documents, keys, ATM card, or found item. No post full card numbers, PIN, password or sensitive document details.",cats:["Lost","Found","Missing Person Alert","Documents","Phone / Gadget","Keys","Other"],hint:"Example: Item, area lost/found, date, safe contact. Hide sensitive numbers.",fields:[["title","Item","text"],["area","Area lost / found","text"],["when","Date","text"],["phone","Safe contact phone / WhatsApp","tel"],["details","Description wey fit help identify am — no sensitive numbers","textarea"],["poster","Your name","text"]]}];
+const PAGES=[["home","Chat"],["assistant","Generator"],...BOARDS.map(b=>[b.id,b.label]),["help","Help & Safety"],["learn","Learn"],["health","Health"],["voice","Voice Studio"],["money","Money"]];
+function board(id){return BOARDS.find(b=>b.id===id)}
+function posts(id){return load("codyd_"+id,[])}
+function savePosts(id,a){store("codyd_"+id,a)}
+function go(id){document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("active",s.id==="page-"+id));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===id));location.hash=id;window.scrollTo(0,0)}
+function buildTabs(){$("tabs").innerHTML=PAGES.map(p=>'<button class="tab" data-page="'+p[0]+'" onclick="go(\''+p[0]+'\')">'+esc(p[1])+'</button>').join("");}
+function needButtons(){const needs=[["I need work","jobs","Find job or post say you need work"],["I need customers","business","Add your business make area see you"],["I wan buy cheap","market","Check prices before you buy"],["I need transport","transport","Fares, routes and road updates"],["I need house","housing","Rent, room, shop listings"],["I need artisan","artisans","Plumber, electrician, mechanic, tailor"],["I need help now","help","Safety, contacts and guidance"],["I wan sell something","market","Post your price for market board"]];return '<div class="grid">'+needs.map(n=>'<div class="card"><div class="kicker">Quick</div><h3>'+n[0]+'</h3><p>'+n[2]+'</p><button class="btn small" onclick="go(\''+n[1]+'\')">Open</button></div>').join('')+'</div>'}
+function buildHome(){$("homeGrid").innerHTML=needButtons()}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function postCard(b,p,i){return '<div class="post"><h3>'+esc(p.title||"Post")+'</h3><p class="meta">'+(p.area?esc(p.area)+' · ':'')+(p.poster?esc(p.poster):'')+(p.phone?' · '+esc(p.phone):'')+'</p><p>'+esc(p.details||p.pay||'')+'</p><div class="actions"><button class="btn ghost small" onclick="copyText(JSON.stringify(p,null,2))">Copy</button></div></div>'}
+function buildBoards(){$("boardPages").innerHTML=BOARDS.map(b=>'<section class="page" id="page-'+b.id+'"><div class="kicker">'+esc(b.kicker)+'</div><h2>'+esc(b.title)+'</h2><p class="sub">'+esc(b.sub)+'</p><div class="toolbar"><input id="search_'+b.id+'" type="search" placeholder="Search this board..." oninput="renderBoard(\''+b.id+'\')"><select id="cat_'+b.id+'" onchange="renderBoard(\''+b.id+'\')"><option value="">All categories</option>'+b.cats.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select><button class="btn" onclick="showForm(\''+b.id+'\')">Post</button></div><div id="form_'+b.id+'" style="display:none" class="card"></div><div id="list_'+b.id+'"></div></section>').join('');BOARDS.forEach(b=>renderBoard(b.id))}
+function showForm(id){const b=board(id),f=$("form_"+id);f.style.display=f.style.display==="block"?"none":"block";if(f.style.display==="block"){f.innerHTML=b.fields.map(x=>'<label>'+esc(x[1])+'</label><'+(x[2]==='textarea'?'textarea rows="3"':'input type="'+x[2]+'"')+' id="f_'+id+'_'+x[0]+'">').join('')+'<button class="btn" onclick="addPost(\''+id+'\')">Save Post</button><p class="meta">'+esc(b.hint)+'</p>'}}
+function addPost(id){const b=board(id),p={};b.fields.forEach(x=>{p[x[0]]=$("f_"+id+"_"+x[0]).value.trim()});if(!p.title){toast("Add a title");return}const a=posts(id);a.unshift(p);savePosts(id,a);renderBoard(id);$("form_"+id).style.display="none";toast("Posted")}
+function renderBoard(id){const b=board(id),q=($("search_"+id)?.value||"").toLowerCase(),cat=$("cat_"+id)?.value||"",list=posts(id).filter(p=>(!q||JSON.stringify(p).toLowerCase().includes(q))&&(!cat|| (p.cat||"")===cat || true));$("list_"+id).innerHTML=list.length?list.map((p,i)=>postCard(b,p,i)).join(""):'<div class="empty"><b>No posts yet</b>Be the first to post for this board. No fake data.</div>'}
+function runGlobalSearch(){const q=$("globalSearch").value.trim().toLowerCase(),scope=$("globalScope").value;if(!q){toast("Type something to search");return}let out=[];BOARDS.filter(b=>!scope||b.id===scope).forEach(b=>posts(b.id).forEach((p,i)=>{if(JSON.stringify(p).toLowerCase().includes(q))out.push('<div class="meta" style="margin-top:14px">'+esc(b.label)+'</div>'+postCard(b,p,i))}));$("globalResults").innerHTML=out.length?out.join(""):'<div class="empty"><b>No results</b>Try different words.</div>'}
+const WELCOME="AKPOLA! Na Cody be this — your Warri area assistant.\n\nWetin you need today? Work, customers, market prices, transport, house, artisan, script, or just yarn with me.\n\nI dey here. Give up no join.";
+let chat=load("codyd_chat",[]),typing=false;
+function renderChat(){if(!chat.length)chat=[{r:"bot",t:WELCOME}];$("chatMsgs").innerHTML=chat.map(m=>'<div class="msg-row '+(m.r==="me"?"me":"")+'"><div class="msg '+(m.r==="me"?"me":"bot")+'"><div class="who">'+(m.r==="me"?"You":"Cody")+'</div>'+esc(m.t)+'</div></div>').join("")+ (typing?'<div class="msg-row"><div class="msg bot typing"><i></i><i></i><i></i></div></div>':'');$("chatMsgs").scrollTop=$("chatMsgs").scrollHeight}
+function botReply(q){const s=q.toLowerCase();
+if(/work|job|hustle|vacancy|i need work/.test(s))return "Jobs & Hustle board dey ready. Open the Jobs tab or tell me the kind work you want + location, I go help you write a clear post or CV pitch.";
+if(/customer|business|shop|store|sell/.test(s))return "Business & Stores board na where you go find customers. Tell me your business name + area + wetin you sell, I go help you write strong listing.";
+if(/price|market|garri|rice|fuel|gas/.test(s))return "Market & Prices board — post the price you see with market name and time so others fit verify. No invent price as fact.";
+if(/transport|keke|fare|road|jakpa|effurun|airport/.test(s))return "Transport tab get fares, routes and road updates. Tell me the route you want, I go help structure the post.";
+if(/house|rent|room|self contain|flat/.test(s))return "Housing board dey. Always verify landlord and property in person before you pay anything.";
+if(/artisan|plumber|electrician|mechanic|tailor|hair/.test(s))return "Artisans & Repairs board — post your skill or find handwork for area.";
+if(/script|advert|caption|birthday|promo|voiceover/.test(s))return "Generator Studio and Voice Studio dey for that. Open Generator tab or tell me the topic and style (Ekpan Deep, Funny Skit, Serious Hustler etc), I go write am.";
+if(/help|emergency|scam|safe/.test(s))return "Help & Safety tab — save your own verified contacts. No invented emergency numbers here. Shine your eye before you pay anybody.";
+return "I hear you. Tell me more clear wetin you need (work, customers, price, transport, house, script, or safety) make I help you proper. Warri no dey carry last.";}
+function sendChat(){const v=$("chatInput").value.trim();if(!v||typing)return;chat.push({r:"me",t:v});$("chatInput").value="";$("chatInput").style.height="auto";typing=true;renderChat();setTimeout(()=>{chat.push({r:"bot",t:botReply(v)});store("codyd_chat",chat);typing=false;renderChat()},600+$("chatInput").value.length*2)}
+function askChip(el){$("chatInput").value=el.textContent;sendChat()}
+function clearChat(){if(!confirm("Clear this conversation?"))return;chat=[];store("codyd_chat",[]);renderChat();toast("Chat cleared")}
+function buildChips(){const chips=["I need work","Market prices","Write advert","Transport fare","CV help","Voiceover script","Community news","Find artisan","I need customers","Birthday shoutout","I need help now"];$("chatChips").innerHTML=chips.map(c=>'<button class="chip" onclick="askChip(this)">'+c+'</button>').join("")}
+function speakVoice(){if(!("speechSynthesis" in window)){toast("Voice preview no support for this browser");return}const t=$("voiceText").value.trim();if(!t){toast("Write or paste script first");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-NG";u.rate=parseFloat($("voiceSpeed").value||"1");speechSynthesis.speak(u);toast("Speaking...")}
+function orderText(){return "Hello Cody D WARRI AREA Ai, my name na "+($("orderName").value.trim()||"[your name]")+". I need: "+$("orderService").value+". Details: "+($("orderDetails").value.trim()||"[details]")+". Abeg confirm price and delivery time."}
+function orderWhatsApp(){$("orderOut").textContent=orderText()+"\n\nCopy this message send to admin WhatsApp number wey dem give you.";copyText(orderText())}
+function renderContacts(){const a=load("codyd_contacts",[]);$("myContacts").innerHTML=a.length?a.map((c,i)=>'<div class="post"><h3>'+esc(c.name)+'</h3><p class="meta">'+esc(c.phone)+'</p><div class="actions"><a class="btn small green" href="tel:'+esc(c.phone.replace(/[^0-9+]/g,""))+'">Call</a><button class="btn danger small" onclick="deleteContact('+i+')">Delete</button></div></div>').join(""):'<p class="meta">No saved contact yet.</p>'}
+function saveContact(){const n=$("contactName").value.trim(),p=$("contactPhone").value.trim();if(!n||!p){toast("Add name and verified number");return}const a=load("codyd_contacts",[]);a.unshift({name:n,phone:p});store("codyd_contacts",a);$("contactName").value="";$("contactPhone").value="";renderContacts();toast("Contact saved")}
+function deleteContact(i){const a=load("codyd_contacts",[]);a.splice(i,1);store("codyd_contacts",a);renderContacts()}
+function studyPlan(){const t=$("studyTopic")?.value.trim()||"your subject",d=parseInt($("studyDays")?.value,10)||7;toast("Study plan for "+t+" over "+d+" days — open Learn tab for full tools")}
+function buildLearnHealth(){const learn=[["School & Exams","WAEC, NECO, JAMB style study: plan, past questions, revision timetable."],["English & Writing","Letters, CV, application, essay and correct grammar help."],["Creator Skills","Video, captions, scripts, phone photography and social media growth."],["Business Skills","Pricing, customer service, record keeping, WhatsApp selling."],["Computer & Phone","Typing, documents, email, online safety and useful apps."],["Trade Skills","Apprenticeship guidance for tailoring, hair, electrical, plumbing and more."]];$("learnGrid").innerHTML=learn.map(x=>'<div class="card"><div class="kicker">Learn</div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>').join("");const health=[["Fever & Malaria Awareness","Fever fit get many causes. Test before treatment where possible and seek care if fever high, persistent, or with weakness/vomiting."],["Clean Water & Hygiene","Wash hands, cover food/water, keep environment clean to reduce sickness."],["Blood Pressure & Sugar","Regular check fit help early detection. Confirm readings and treatment with health professional."],["Pregnancy & Child Health","Antenatal care, immunisation and clinic visits important. Seek professional guidance."],["Mental Wellbeing","Rest, talk to trusted person, reduce alcohol/drugs, seek help if sadness/anxiety dey affect daily life."],["First Aid Basics","For bleeding, apply clean pressure and seek care. For burns, cool with clean running water. Serious injury na hospital matter."]];$("healthGrid").innerHTML=health.map(x=>'<div class="card"><div class="kicker">General info</div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>').join("")}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>console.log("Cody SW ready")).catch(e=>console.log("SW fail",e));});}
+function init(){buildTabs();buildBoards();buildHome();buildChips();renderChat();renderContacts();buildLearnHealth();const h=(location.hash||"#home").slice(1);go(PAGES.some(p=>p[0]===h)?h:"home")}
+document.addEventListener("DOMContentLoaded",init);
+</script></body></html>
