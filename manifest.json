@@ -1,0 +1,26 @@
+{
+  "name": "Cody D WARRI AREA Ai",
+  "short_name": "Cody Warri",
+  "description": "Community super-app for Warri, Ekpan and Delta State. Area Pulse, Voice Broadcast, Price Shield, Hustle Match and more.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07090c",
+  "theme_color": "#07090c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://avatars.githubusercontent.com/u/236298554?v=4",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://avatars.githubusercontent.com/u/236298554?v=4",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "utilities", "social"],
+  "lang": "en"
+}
