@@ -100,15 +100,16 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%) rotate(-18deg);
-      font-size: clamp(80px, 18vw, 160px);
+      transform: translate(-50%, -50%) rotate(-16deg);
+      font-size: clamp(90px, 20vw, 170px);
       font-weight: 900;
-      letter-spacing: 8px;
-      color: rgba(255,255,255,0.025);
+      letter-spacing: 10px;
+      color: rgba(201, 162, 39, 0.045);
       pointer-events: none;
       z-index: 0;
       white-space: nowrap;
       user-select: none;
+      text-shadow: 0 0 60px rgba(201, 162, 39, 0.06);
     }
 
     .topbar {
@@ -385,7 +386,7 @@
     function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
     function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
     function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-    function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+    function esc(s){return String(s||"").replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">")}
 
     const BOARDS = {
       news:{title:"Community News",sub:"Power, water, road & community updates.",fields:[["title","Headline"],["area","Area"],["details","Details"],["poster","Your name"]]},
